@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshMarket</title>
+  <link rel="stylesheet" href="vova.css">
+</head>
+<body>
+  <!-- Шапка -->
+  <header>
+    <div style="display:flex;align-items:center;">
+      <img src="https://givoyles.ru/wp-content/uploads/2017/02/tree-1716991_1280.png" 
+           alt="Логотип" style="width:100px; height:auto; margin-right:10px;">
+      <div class="logo">FreshMarket</div>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="vova.html">Главная</a></li>
+        <li><a href="vova2.html">Категории</a></li>
+        <li><a href="vova3.html">О нас</a></li>
+      </ul>
+    </nav>
+
+    <!-- Форма поиска -->
+    <form class="search-form">
+      <input type="text" id="searchInput" placeholder="Поиск товаров...">
+      <button type="submit">🔍</button>
+    </form>
+  </header>
+
+  <!-- Баннер -->
+  <section class="banner">
+    <div class="banner-text">
+      <h1>Свежие продукты каждый день</h1>
+      <p>Напрямую от местных фермеров</p>
+      <a href="vova2.html"><button>Купить сейчас</button></a>
+    </div>
+    <div class="banner-img">
+      <img src="https://thumbs.dreamstime.com/b/%D1%84%D1%80%D1%83%D0%BA%D1%82%D1%8B-%D0%B8-%D0%BE%D0%B2%D0%BE%D1%89%D0%B8-28843632.jpg" alt="Фрукты и овощи">
+    </div>
+  </section>
+
+  <!-- Популярные товары -->
+  <section class="products">
+    <h2>Популярные товары</h2>
+    <div class="grid">
+      <a href="vova5.html" class="card-link">
+        <div class="card">
+          <img src="https://moldovafruct.md/wp-content/uploads/2020/02/G5.-red-apples-scaled.jpg" alt="Красные яблоки">
+          <p>Красные яблоки</p>
+          <span>22.90 MDL/кг</span>
+          <div class="stars">★★★★★</div>
+        </div>
+      </a>
+
+      <a href="vova4.html" class="card-link">
+        <div class="card">
+          <img src="https://pamsdailydish.com/wp-content/uploads/2015/04/Bunch-Bananas-1.jpg" alt="Бананы">
+          <p>Бананы</p>
+          <span>11.90 MDL/кг</span>
+          <div class="stars">★★★★★</div>
+        </div>
+      </a>
+
+      <a href="vova8.html" class="card-link">
+        <div class="card">
+          <img src="https://www.megaalina.md/upfiles/goods-subject/e82a19580bd6e34e4e53f4651929704c42080495.jpg" alt="Молоко">
+          <p>Молоко</p>
+          <span>12.90 MDL/л</span>
+          <div class="stars">★★★★★</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Футер -->
+  <footer>
+    <div class="info">
+      <p>Быстрая доставка • Качественные продукты • Онлайн‑оплата • Поддержка клиентов</p>
+      <p> +373 69 12 33 44 | contact@freshmarket.md</p>
+      <p>Кишинёв, ул. Штефан чел Маре 123</p>
+    </div>
+  </footer>
+
+  <!-- Скрипты -->
+  <script src="products.js"></script>
+  <script>
+    document.querySelector('.search-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const results = products.filter(p => p.name.toLowerCase().includes(query));
+      localStorage.setItem('searchResults', JSON.stringify(results));
+      window.location.href = 'search.html';
+    });
+  </script>
+</body>
+</html>

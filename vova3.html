@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>О нас - FreshMarket</title>
+  <link rel="stylesheet" href="vova.css">
+</head>
+<body>
+  <!-- Шапка -->
+  <header>
+    <div style="display: flex; align-items: center;">
+      <img src="https://givoyles.ru/wp-content/uploads/2017/02/tree-1716991_1280.png" 
+           alt="Брокколи" 
+           style="width:100px; height:auto; margin-right:10px;">
+      <div class="logo" style="font-size:20px;">FreshMarket</div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="vova.html">Главная</a></li>
+        <li><a href="vova2.html">Категории</a></li>
+        <li><a href="vova3.html">О нас</a></li>
+      </ul>
+    </nav>
+    <form class="search-form">
+  <input type="text" id="searchInput" placeholder="Поиск товаров...">
+  <button type="submit">🔍</button>
+</form>
+
+  </header>
+
+  <!-- Баннер -->
+  <section class="banner">
+    <div class="banner-text">
+      <h1>О компании FreshMarket</h1>
+      <p>Мы доставляем свежие продукты каждый день напрямую от местных фермеров. 
+         Наша цель — качество, натуральность и забота о клиентах.</p>
+    </div>
+  </section>
+
+  <!-- Основной блок -->
+  <section class="categories">
+    <h2>Наша миссия</h2>
+    <p style="max-width:700px; margin:auto; text-align:center;">
+      FreshMarket стремится предложить покупателям натуральные и полезные продукты по доступным ценам. 
+      Мы поддерживаем местных фермеров и продвигаем здоровый образ жизни.
+    </p>
+  </section>
+
+  <section class="products">
+    <h2>Наши ценности</h2>
+    <div class="grid">
+      <div class="card">
+        <p>🌱 Натуральность</p>
+        <span>Только свежие и качественные продукты</span>
+      </div>
+      <div class="card">
+        <p>🚚 Быстрая доставка</p>
+        <span>Привозим продукты в течение 24 часов</span>
+      </div>
+      <div class="card">
+        <p>💳 Удобная оплата</p>
+        <span>Безопасные онлайн‑платежи</span>
+      </div>
+      <div class="card">
+        <p>🤝 Забота о клиентах</p>
+        <span>Поддержка 24/7</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Футер -->
+  <footer>
+    <div class="info">
+      <p>Быстрая доставка • Качественные продукты • Онлайн‑оплата • Поддержка клиентов</p>
+      <p>📞 +373 69 12 33 44 | ✉️ contact@freshmarket.md</p>
+      <p>Кишинёв, ул. Штефан чел Маре 123</p>
+    </div>
+  </footer>
+  <script>
+document.querySelector('.search-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const query = document.getElementById('searchInput').value.toLowerCase();
+  const products = document.querySelectorAll('.products .card');
+  products.forEach(card => {
+    const text = card.textContent.toLowerCase();
+    if (text.includes(query)) {
+      card.style.display = '';   // оставляем стандартное отображение
+    } else {
+      card.style.display = 'none';
+    }
+  });
+});
+</script>
+<script src="products.js"></script>
+
+</body>
+</html>

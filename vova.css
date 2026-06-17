@@ -1,0 +1,217 @@
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #fff;
+  color: #333;
+}
+
+/* Поиск */
+.search-form {
+  display: flex;
+  gap: 5px;
+  max-width: 250px;   /* ограничиваем ширину */
+  flex-shrink: 0;     /* не сжимать при нехватке места */
+}
+
+.search-form input {
+  padding: 5px 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.search-form button {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Шапка */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* перенос при нехватке места */
+  background: #fafffa;
+  padding: 15px 30px;
+  color: #4CAF50;
+}
+
+header .logo {
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap; /* чтобы меню тоже переносилось */
+}
+
+nav a {
+  color: #4CAF50;
+  text-decoration: none;
+}
+
+/* Баннер */
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #d9f5d9;
+  padding: 20px;
+}
+
+button {
+  background-color: green;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+}
+
+.categories .card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.products .card {
+  width: 200px;
+  height: 250px;
+  overflow: hidden;
+  text-align: center;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.products .card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.card-link:hover .card {
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  transform: scale(1.02);
+  transition: 0.3s;
+}
+
+.banner-text {
+  max-width: 50%;
+}
+
+.banner-img img {
+  max-width: 300px;
+  height: auto;
+}
+
+.banner button {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.categories, .products {
+  padding: 40px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.card {
+  text-align: center;
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+footer {
+  background: #333;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .search-form {
+    width: 100%;
+    margin-top: 10px;
+  }
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+/* Адаптивность для планшетов */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 товара в ряд */
+  }
+  .banner {
+    flex-direction: column;
+    text-align: center;
+  }
+  .banner-text, .banner-img {
+    max-width: 100%;
+  }
+}
+
+/* Адаптивность для телефонов */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .search-form {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr; /* товары в одну колонку */
+  }
+
+  .banner {
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  .banner-img img {
+    max-width: 100%;
+  }
+
+  footer {
+    font-size: 14px;
+    padding: 15px;
+  }
+}

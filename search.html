@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Результаты поиска - FreshMarket</title>
+  <link rel="stylesheet" href="vova.css">
+</head>
+<body>
+  <!-- Шапка -->
+  <header>
+    <div style="display:flex;align-items:center;">
+      <img src="https://givoyles.ru/wp-content/uploads/2017/02/tree-1716991_1280.png" 
+           alt="Логотип" style="width:100px; height:auto; margin-right:10px;">
+      <div class="logo">FreshMarket</div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="vova.html">Главная</a></li>
+        <li><a href="vova2.html">Категории</a></li>
+        <li><a href="vova3.html">О нас</a></li>
+      </ul>
+    </nav>
+    <!-- Форма поиска -->
+    <form class="search-form">
+      <input type="text" id="searchInput" placeholder="Поиск товаров...">
+      <button type="submit">🔍</button>
+    </form>
+  </header>
+
+  <!-- Результаты -->
+  <section class="products">
+    <h2>Результаты поиска</h2>
+    <div class="grid" id="results"></div>
+  </section>
+
+  <!-- Футер -->
+  <footer>
+    <div class="info">
+      <p>Быстрая доставка • Качественные продукты • Онлайн‑оплата • Поддержка клиентов</p>
+      <p> +373 69 12 33 44 | contact@freshmarket.md</p>
+      <p>Кишинёв, ул. Штефан чел Маре 123</p>
+    </div>
+  </footer>
+
+  <!-- Скрипты -->
+  <script src="products.js"></script>
+  <script>
+    // вывод результатов из localStorage
+    const results = JSON.parse(localStorage.getItem('searchResults')) || [];
+    const container = document.getElementById('results');
+    if (results.length === 0) {
+      container.innerHTML = "<p>Ничего не найдено</p>";
+    } else {
+      container.innerHTML = results.map(p => `
+        <a href="${p.url}" class="card-link">
+          <div class="card">
+            <p>${p.name}</p>
+            <span>${p.price}</span>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    // поиск заново
+    document.querySelector('.search-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const found = products.filter(p => p.name.toLowerCase().includes(query));
+      localStorage.setItem('searchResults', JSON.stringify(found));
+      window.location.href = 'search.html';
+    });
+  </script>
+  <script src="products.js"></script>
+
+</body>
+</html>

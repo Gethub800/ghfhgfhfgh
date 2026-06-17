@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Пиво - FreshMarket</title>
+  <link rel="stylesheet" href="vova2.css">
+</head>
+<body>
+  <!-- Шапка -->
+  <header>
+    <div style="display:flex;align-items:center;">
+      <img src="https://givoyles.ru/wp-content/uploads/2017/02/tree-1716991_1280.png" 
+           alt="Логотип" style="width:100px; height:auto; margin-right:10px;">
+      <div class="logo">FreshMarket</div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="vova.html">Главная</a></li>
+        <li><a href="vova2.html">Категории</a></li>
+        <li><a href="vova3.html">О нас</a></li>
+      </ul>
+    </nav>
+    <form class="search-form">
+  <input type="text" id="searchInput" placeholder="Поиск товаров...">
+  <button type="submit">🔍</button>
+</form>
+
+  </header>
+
+  <!-- Основной блок товара -->
+  <section class="product">
+    <div class="product-main">
+      <div class="images">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.O-DS-wZbZ6n9-rlTWbwZ8QHaKe?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Пиво" class="main-img">
+        <div class="thumbs">
+          <img src="https://tse2.mm.bing.net/th/id/OIP.O-DS-wZbZ6n9-rlTWbwZ8QHaKe?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Пиво">
+          <img src="https://tse2.mm.bing.net/th/id/OIP.O-DS-wZbZ6n9-rlTWbwZ8QHaKe?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Пиво">
+          <img src="https://tse2.mm.bing.net/th/id/OIP.O-DS-wZbZ6n9-rlTWbwZ8QHaKe?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Пиво">
+        </div>
+      </div>
+      <div class="info">
+        <h1>Пиво светлое</h1>
+        <div class="stars">★★★★★</div>
+        <div class="price">19.90 MDL/л</div>
+        <button class="add-to-cart">Добавить в корзину</button>
+        <h3>Описание товара</h3>
+        <ul>
+          <li>Происхождение: местные пивоварни</li>
+          <li>Страна: Молдова</li>
+          <li>Температура хранения: 4–8°C</li>
+          <li>Тип продукта: напитки</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Похожие товары -->
+  <section class="related">
+    <h2>Похожие товары</h2>
+    <div class="grid">
+      <a href="vova5.html" class="card-link">
+        <div class="card">
+          <img src="https://moldovafruct.md/wp-content/uploads/2020/02/G5.-red-apples-scaled.jpg" alt="Красные яблоки">
+          <p>Красные яблоки</p>
+          <span>22.90 MDL/кг</span>
+          <div class="stars">★★★★★</div>
+        </div>
+      </a>
+      <a href="vova4.html" class="card-link">
+        <div class="card">
+          <img src="https://pamsdailydish.com/wp-content/uploads/2015/04/Bunch-Bananas-1.jpg" alt="Бананы">
+          <p>Бананы</p>
+          <span>11.90 MDL/кг</span>
+          <div class="stars">★★★★★</div>
+        </div>
+      </a>
+      <a href="vova6.html" class="card-link">
+        <div class="card">
+          <img src="https://linella.md/public/products/77f7923db5472d3a5d95ba9fb04a8518.webp" alt="Морковь">
+          <p>Морковь</p>
+          <span>12.90 MDL/кг</span>
+          <div class="stars">★★★★★</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Футер -->
+  <footer>
+    <div class="info">
+      <p>Быстрая доставка • Натуральные продукты • Онлайн‑оплата • Поддержка клиентов</p>
+      <p> +373 69 12 33 44 | contact@freshmarket.md</p>
+      <p>Кишинёв, ул. Штефан чел Маре 123</p>
+    </div>
+  </footer>
+  <script>
+document.querySelector('.search-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const query = document.getElementById('searchInput').value.toLowerCase();
+  const products = document.querySelectorAll('.products .card');
+  products.forEach(card => {
+    const text = card.textContent.toLowerCase();
+    if (text.includes(query)) {
+      card.style.display = '';   // оставляем стандартное отображение
+    } else {
+      card.style.display = 'none';
+    }
+  });
+});
+</script>
+<script src="products.js"></script>
+
+</body>
+</html>

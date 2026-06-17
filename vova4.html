@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Бананы - FreshMarket</title>
+  <link rel="stylesheet" href="vova2.css">
+</head>
+<body>
+  <!-- Шапка -->
+  <header>
+    <div style="display:flex;align-items:center;">
+      <img src="https://givoyles.ru/wp-content/uploads/2017/02/tree-1716991_1280.png" 
+           alt="Логотип" style="width:100px; height:auto; margin-right:10px;">
+      <div class="logo">FreshMarket</div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="vova.html">Главная</a></li>
+        <li><a href="vova2.html">Категории</a></li>
+        <li><a href="vova3.html">О нас</a></li>
+      </ul>
+    </nav>
+    <form class="search-form">
+  <input type="text" id="searchInput" placeholder="Поиск товаров...">
+  <button type="submit">🔍</button>
+</form>
+
+  </header>
+
+  <!-- Основной блок товара -->
+  <section class="product">
+    <div class="product-main">
+      <div class="images">
+        <img src="https://pamsdailydish.com/wp-content/uploads/2015/04/Bunch-Bananas-1.jpg" alt="Бананы" class="main-img">
+        <div class="thumbs">
+          <img src="https://pamsdailydish.com/wp-content/uploads/2015/04/Bunch-Bananas-1.jpg" alt="Бананы">
+          <img src="https://pamsdailydish.com/wp-content/uploads/2015/04/Bunch-Bananas-1.jpg" alt="Бананы">
+          <img src="https://pamsdailydish.com/wp-content/uploads/2015/04/Bunch-Bananas-1.jpg" alt="Бананы">
+        </div>
+      </div>
+      <div class="info">
+        <h1>Бананы</h1>
+        <div class="stars">★★★★★</div>
+        <div class="price">11.90 MDL/кг</div>
+        <button class="add-to-cart">Добавить в корзину</button>
+        <h3>Описание товара</h3>
+        <ul>
+          <li>Происхождение: импорт</li>
+          <li>Страна: Эквадор</li>
+          <li>Температура хранения: 5–7°C</li>
+          <li>Тип фруктов: бананы</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Похожие товары -->
+  <div class="grid">
+  <a href="vova5.html" class="card-link">
+    <div class="card">
+      <img src="https://moldovafruct.md/wp-content/uploads/2020/02/G5.-red-apples-scaled.jpg" alt="Красные яблоки">
+      <p>Красные яблоки</p>
+      <span>22.90 MDL/кг</span>
+      <div class="stars">★★★★★</div>
+    </div>
+  </a>
+
+  <a href="vova4.html" class="card-link">
+    <div class="card">
+      <img src="https://pamsdailydish.com/wp-content/uploads/2015/04/Bunch-Bananas-1.jpg" alt="Бананы">
+      <p>Бананы</p>
+      <span>11.90 MDL/кг</span>
+      <div class="stars">★★★★★</div>
+    </div>
+  </a>
+
+        <a href="vova6.html" class="card-link">
+  <div class="card">
+    <img src="https://linella.md/public/products/aa6a3ca6681bb490a42d23341bd08c29.webp" alt="Апельсины">
+    <p>Апельсины</p>
+    <span>25.90 MDL/кг</span>
+    <div class="stars">★★★★★</div>
+  </div>
+</div>
+</a>
+
+  <!-- Футер -->
+  <footer>
+    <div class="info">
+      <p>Быстрая доставка • Натуральные продукты • Онлайн‑оплата • Поддержка клиентов</p>
+      <p> +373 69 12 33 44 |  contact@freshmarket.md</p>
+      <p>Кишинёв, ул. Штефан чел Маре 123</p>
+    </div>
+  </footer>
+  <script>
+document.querySelector('.search-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const query = document.getElementById('searchInput').value.toLowerCase();
+  const products = document.querySelectorAll('.products .card');
+  products.forEach(card => {
+    const text = card.textContent.toLowerCase();
+    if (text.includes(query)) {
+      card.style.display = '';   // оставляем стандартное отображение
+    } else {
+      card.style.display = 'none';
+    }
+  });
+});
+</script>
+<script src="products.js"></script>
+
+</body>
+</html>

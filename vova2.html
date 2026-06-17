@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <title>Catalog Produse - FreshMarket</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      padding: 15px 30px;
+      color: #4CAF50;
+    }
+
+    header .logo {
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      color: #4CAF50;
+      text-decoration: none;
+    }
+
+    .container {
+      display: flex;
+      max-width: 1200px;
+      margin: 20px auto;
+      gap: 20px;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .sidebar h3 {
+      margin-top: 0;
+    }
+
+    .categories-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .categories-list li {
+      margin: 8px 0;
+    }
+
+    .category-link {
+      display: block;
+      padding: 8px 12px;
+      border-radius: 6px;
+      text-decoration: none;
+      color: #333;
+      background: #f1f1f1;
+      transition: 0.3s;
+    }
+
+    .category-link:hover {
+      background: #4CAF50;
+      color: #fff;
+    }
+
+    .category-link.active {
+      background: #388E3C;
+      color: #fff;
+    }
+
+    .main {
+      flex: 1;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .sort {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 20px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 10px;
+      text-align: center;
+      background: #fafafa;
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .card p {
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+
+    .card span {
+      color: #28a745;
+      font-size: 16px;
+    }
+
+    .stars {
+      color: gold;
+      margin-top: 5px;
+    }
+
+    .banner {
+      margin: 40px auto;
+      max-width: 1200px;
+      background: #e8f5e9;
+      padding: 20px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-around;
+    }
+
+    .footer {
+      background: #2196f3;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+   <header>
+    <div style="display: flex; align-items: center;">
+      <img src="https://givoyles.ru/wp-content/uploads/2017/02/tree-1716991_1280.png" 
+           alt="Брокколи" 
+           style="width:100px; height:auto; margin-right:10px;">
+      <div class="logo" style="font-size:20px;">FreshMarket</div>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="vova.html">Acasă</a></li>
+        <li><a href="vova2.html">Categorii</a></li>
+        <li><a href="vova3.html">Despre noi</a></li>
+      </ul>
+    </nav>
+    <form class="search-form">
+  <input type="text" id="searchInput" placeholder="Поиск товаров...">
+  <button type="submit">🔍</button>
+</form>
+
+  </header>
+
+  <div class="container">
+    <aside class="sidebar">
+      <h3>Preț</h3>
+      <input type="range" min="0" max="35" value="20">
+
+      <h3>Categorii</h3>
+      <ul class="categories-list">
+        <li><a href="vova2.html" class="category-link active">Fructe</a></li>
+        <li><a href="vova9.html" class="category-link">Legume</a></li>
+        <li><a href="vova11.html" class="category-link">Lactate</a></li>
+        <li><a href="vova13.html" class="category-link ">Băuturi</a></li>
+        <li><a href="vova14.html" class="category-link">Produse bio</a></li>
+      </ul>
+
+    </aside>
+
+    <main class="main">
+      <div class="sort">
+        <label>Sortare: 
+          <select>
+            <option>Cele mai populare</option>
+            <option>Preț crescător</option>
+            <option>Preț descrescător</option>
+          </select>
+        </label>
+      </div>
+      <div class="products">
+  <a href="vova5.html" class="card-link">
+    <div class="card">
+      <img src="https://moldovafruct.md/wp-content/uploads/2020/02/G5.-red-apples-scaled.jpg" alt="Красные яблоки">
+      <p>Красные яблоки</p>
+      <span>22.90 MDL/кг</span>
+      <div class="stars">★★★★★</div>
+    </div>
+  </a>
+        <a href="vova4.html" class="card-link">
+  <div class="card">
+    <img src="https://pamsdailydish.com/wp-content/uploads/2015/04/Bunch-Bananas-1.jpg" alt="Бананы">
+    <p>Бананы</p>
+    <span>11.90 MDL/кг</span>
+  </div>
+</a>
+        <a href="vova6.html" class="card-link">
+  <div class="card">
+    <img src="https://linella.md/public/products/aa6a3ca6681bb490a42d23341bd08c29.webp" alt="Апельсины">
+    <p>Апельсины</p>
+    <span>25.90 MDL/кг</span>
+    <div class="stars">★★★★★</div>
+  </div>
+</div>
+</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="banner">
+    <div> Livrare rapidă în 24 ore</div>
+    <div> Produse 100% naturale</div>
+    <div> Plată online securizată</div>
+    <div> Suport client 24/7</div>
+  </div>
+
+  <footer class="footer">
+    <p>Chișinău, str. Ștefan cel Mare 123 | Tel: +373 22 03 23 44</p>
+    <p><a href="#" style="color:#fff;">Termeni și condiții</a> | <a href="#" style="color:#fff;">Politica de confidențialitate</a></p>
+  </footer>
+  <script>
+document.querySelector('.search-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const query = document.getElementById('searchInput').value.toLowerCase();
+  const products = document.querySelectorAll('.products .card');
+  products.forEach(card => {
+    const text = card.textContent.toLowerCase();
+    if (text.includes(query)) {
+      card.style.display = '';   // оставляем стандартное отображение
+    } else {
+      card.style.display = 'none';
+    }
+  });
+});
+</script>
+<script src="products.js"></script>
+
+</body>
+</html>
